@@ -1,6 +1,6 @@
 // UI controls: settings panel, transport, keyboard shortcuts, chrome auto-hide
 // and optional clip export. All state lives on `app`; this module only syncs DOM.
-import { DENSITY_PROFILES } from "../animation/timeline.js";
+import { DENSITY_PROFILES, TRANSITION_STYLES } from "../animation/timeline.js";
 import { ClipRecorder, mimeToExtension, pickRecorderMime } from "../export/recorder.js";
 import { getPresets } from "../core/settings.js";
 
@@ -14,6 +14,8 @@ const RANGE_OUTPUTS = {
   hair: "out-hair",
   breathing: "out-breathing",
   movement: "out-movement",
+  movementIntensity: "out-movement-intensity",
+  windInfluence: "out-wind-influence",
 };
 
 const EDITABLE_TAGS = new Set(["INPUT", "SELECT", "TEXTAREA", "BUTTON", "OPTION"]);
@@ -47,6 +49,10 @@ export class Controls {
       resetBtn: this.doc.getElementById("btn-reset"),
       density: this.doc.getElementById("set-density"),
       preset: this.doc.getElementById("set-preset"),
+      transition: this.doc.getElementById("set-transition"),
+      naturalMotion: this.doc.getElementById("set-natural-motion"),
+      hairMotion: this.doc.getElementById("set-hair-motion"),
+      breathingMotion: this.doc.getElementById("set-breathing-motion"),
       recBadge: this.doc.getElementById("rec-badge"),
       recText: this.doc.getElementById("rec-text"),
       srStatus: this.doc.getElementById("sr-status"),
@@ -72,6 +78,10 @@ export class Controls {
     this.el.resetBtn?.addEventListener("click", () => this.reset());
     this.el.density?.addEventListener("change", (e) => this._onInput(e.target));
     this.el.preset?.addEventListener("change", (e) => this._onPresetChange(e.target));
+    this.el.transition?.addEventListener("change", (e) => this._onTransitionChange(e.target));
+    this.el.naturalMotion?.addEventListener("change", (e) => this._onToggleChange(e.target));
+    this.el.hairMotion?.addEventListener("change", (e) => this._onToggleChange(e.target));
+    this.el.breathingMotion?.addEventListener("change", (e) => this._onToggleChange(e.target));
 
     for (const input of this.ranges) {
       input.addEventListener("input", (e) => this._onInput(e.target));
@@ -86,6 +96,20 @@ export class Controls {
     window.addEventListener("pointermove", this._wake, { passive: true });
     window.addEventListener("pointerdown", this._wake, { passive: true });
     window.addEventListener("keydown", (e) => this._onKeyDown(e));
+  }
+
+  _onTransitionChange(target) {
+    const key = target?.value;
+    if (!key) return;
+    this.app.setTransitionStyle(key);
+    this.wake();
+  }
+
+  _onToggleChange(target) {
+    const key = target?.dataset?.setting;
+    if (!key) return;
+    this.app.updateSetting(key, target.checked);
+    this.wake();
   }
 
   _onPresetChange(target) {
@@ -302,6 +326,7 @@ export class Controls {
     }
 
     this.syncPreset();
+    this.syncTransition();
 
     for (const input of this.ranges) {
       const key = input.dataset.setting;
@@ -318,8 +343,41 @@ export class Controls {
       input.setAttribute("aria-valuetext", formatSettingValue(value));
     }
 
+    // Sync checkboxes
+    this._syncCheckbox("naturalMotion", s.naturalMotion);
+    this._syncCheckbox("hairMotion", s.hairMotion);
+    this._syncCheckbox("breathingMotion", s.breathingMotion);
+
     this.syncFullscreen();
     this.syncExport();
+  }
+
+  _syncCheckbox(key, value) {
+    const el = this.el[key];
+    if (!el) return;
+    el.checked = Boolean(value);
+    el.disabled = this.exporting;
+  }
+
+  syncTransition() {
+    if (!this.el.transition) return;
+    const currentOptions = [...this.el.transition.options].map(o => o.value);
+    const styleKeys = Object.keys(TRANSITION_STYLES);
+
+    // Add missing options
+    for (const key of styleKeys) {
+      if (!currentOptions.includes(key)) {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = TRANSITION_STYLES[key].label;
+        this.el.transition.appendChild(opt);
+      }
+    }
+
+    if (this.el.transition.value !== this.app.settings.transitionStyle) {
+      this.el.transition.value = this.app.settings.transitionStyle;
+    }
+    this.el.transition.disabled = this.exporting;
   }
 
   syncPreset() {

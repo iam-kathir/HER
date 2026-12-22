@@ -339,6 +339,33 @@ input[type="range"]:focus-visible {
   margin-bottom: 7px;
 }
 
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.checkbox-row label {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  flex: none;
+}
+
+.checkbox-row input[type="checkbox"]:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .row label,
 .select-row label {
   font-size: 12.5px;

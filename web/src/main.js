@@ -7,7 +7,7 @@ import { generateParticles } from "./particles/particle-system.js";
 import { PortraitMotion } from "./animation/motion.js";
 import { WebGLRenderer } from "./rendering/webgl-renderer.js";
 import { Canvas2DRenderer } from "./rendering/canvas2d-renderer.js";
-import { DENSITY_PROFILES, DEFAULT_SETTINGS, SETTING_LIMITS } from "./animation/timeline.js";
+import { DENSITY_PROFILES, DEFAULT_SETTINGS, SETTING_LIMITS, TRANSITION_STYLES } from "./animation/timeline.js";
 import { loadSettings, saveSettings, clearStoredSettings, applyPreset } from "./core/settings.js";
 import { clientToPortrait } from "./rendering/layout.js";
 import { Controls } from "./ui/controls.js";
@@ -123,7 +123,10 @@ export class HerApp {
     const clock = this.motion ? this.motion.clock : 0;
     const ripples = this.motion ? this.motion.ripples.slice() : [];
     this.particles = generateParticles(this.portrait, this.blueprint.manifest, { count: profile.count });
-    this.motion = new PortraitMotion(this.particles, this.blueprint.manifest, { reducedMotion: this.reducedMotion });
+    this.motion = new PortraitMotion(this.particles, this.blueprint.manifest, {
+      reducedMotion: this.reducedMotion,
+      transitionStyle: this.settings.transitionStyle ?? "gentle",
+    });
     this.motion.clock = clock;
     this.motion.ripples = ripples;
     this.perf.particles = this.particles.count;
@@ -149,7 +152,17 @@ export class HerApp {
 
   _motionParams() {
     const s = this.settings;
-    return { hair: s.hair, breathing: s.breathing, movement: s.movement };
+    return {
+      hair: s.hair,
+      breathing: s.breathing,
+      movement: s.movement,
+      naturalMotion: s.naturalMotion !== false,
+      hairMotion: s.hairMotion !== false,
+      breathingMotion: s.breathingMotion !== false,
+      movementIntensity: s.movementIntensity ?? 1.0,
+      windInfluence: s.windInfluence ?? 1.0,
+      transitionStyle: s.transitionStyle ?? "gentle",
+    };
   }
 
   _frame(ts) {
@@ -192,6 +205,7 @@ export class HerApp {
         particleSize: s.particleSize,
         glow: s.glow,
         exposure: 1,
+        bloom: this.motion.getBloomFactor?.() ?? 1.0,
       });
       this.dirty = false;
       didRender = true;
@@ -284,13 +298,23 @@ export class HerApp {
     this._emitChange();
   }
 
+  setTransitionStyle(styleName) {
+    if (!TRANSITION_STYLES[styleName] || styleName === this.settings.transitionStyle) return;
+    this.settings.transitionStyle = styleName;
+    saveSettings(this.settings);
+    // Rebuild particles with new transition style (will take effect on next replay)
+    this.motion.setTransitionStyle(styleName);
+    this.dirty = true;
+    this._emitChange();
+  }
+
   _getPresets() {
     // Dynamic import to avoid circular dependency
     const { getPresets } = require("./core/settings.js");
     return getPresets();
   }
 
-  // Parse ?profile= and ?time= query params for reproducible reviews
+  // Parse ?profile=, ?transition=, and ?time= query params for reproducible reviews
   _applyQueryParams() {
     const params = new URLSearchParams(location.search);
     const profile = params.get("profile");
@@ -301,6 +325,10 @@ export class HerApp {
         this.settings = applyPreset(this.settings, presets[profile]);
         if (this.settings.densityProfile !== prevProfile) this._buildParticles();
       }
+    }
+    const transition = params.get("transition");
+    if (transition && TRANSITION_STYLES[transition]) {
+      this.settings.transitionStyle = transition;
     }
     const time = params.get("time");
     if (time) {

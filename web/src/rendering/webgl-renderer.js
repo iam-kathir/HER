@@ -281,6 +281,7 @@ export class WebGLRenderer {
     const glow = opts.glow ?? 1;
     const size = opts.particleSize ?? 1;
     const exposure = opts.exposure ?? 1;
+    const bloom = Math.max(0, opts.bloom ?? 1);
     this.ensureParticleCapacity(count);
     this.count = count;
 
@@ -337,7 +338,7 @@ export class WebGLRenderer {
       gl.useProgram(this.compositeProg);
       gl.bindTexture(gl.TEXTURE_2D, A.tex);
       gl.uniform1i(this.compositeU.tex, 0);
-      gl.uniform1f(this.compositeU.strength, 0.28 * glowAmt);
+      gl.uniform1f(this.compositeU.strength, 0.28 * glowAmt * bloom);
       gl.bindVertexArray(this.quadVao);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }

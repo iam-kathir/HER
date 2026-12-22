@@ -1,9 +1,12 @@
 // Settings persistence (localStorage only; nothing is sent anywhere).
-import { DEFAULT_SETTINGS, DENSITY_PROFILES, SETTING_LIMITS, PRESETS } from "../animation/timeline.js";
+import { DEFAULT_SETTINGS, DENSITY_PROFILES, SETTING_LIMITS, PRESETS, TRANSITION_STYLES } from "../animation/timeline.js";
 
 export const SETTINGS_STORAGE_KEY = "her.settings.v2";
 export const PRESET_STORAGE_KEY = "her.presets.v2";
-const PERSISTED_KEYS = ["densityProfile", "particleSize", "glow", "hair", "breathing", "movement", "speed"];
+const PERSISTED_KEYS = [
+  "densityProfile", "particleSize", "glow", "hair", "breathing", "movement", "speed",
+  "transitionStyle", "naturalMotion", "hairMotion", "breathingMotion", "movementIntensity", "windInfluence",
+];
 
 function defaultStorage() {
   try {
@@ -25,6 +28,12 @@ export function normalizeSettings(raw) {
     const [lo, hi] = SETTING_LIMITS[key];
     out[key] = Math.min(hi, Math.max(lo, value));
   }
+  if (typeof raw.transitionStyle === "string" && raw.transitionStyle in TRANSITION_STYLES) {
+    out.transitionStyle = raw.transitionStyle;
+  }
+  if (typeof raw.naturalMotion === "boolean") out.naturalMotion = raw.naturalMotion;
+  if (typeof raw.hairMotion === "boolean") out.hairMotion = raw.hairMotion;
+  if (typeof raw.breathingMotion === "boolean") out.breathingMotion = raw.breathingMotion;
   if (typeof raw.playing === "boolean") out.playing = raw.playing;
   return out;
 }

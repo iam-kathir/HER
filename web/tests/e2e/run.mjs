@@ -409,7 +409,7 @@ await check("all required controls are present and wired", async () => {
     };
   });
   assert.deepEqual(ui.missingIds, []);
-  assert.deepEqual(ui.settings.sort(), ["breathing", "densityProfile", "glow", "hair", "movement", "particleSize", "preset", "speed"]);
+  assert.deepEqual(ui.settings.sort(), ["breathing", "breathingMotion", "densityProfile", "glow", "hair", "hairMotion", "movement", "movementIntensity", "naturalMotion", "particleSize", "preset", "speed", "transition", "windInfluence"]);
   assert.deepEqual(ui.densityOptions, ["performance", "balanced", "high"]);
   assert.equal(ui.playLabel, "Pause");
   assert.match(ui.canvasLabel, /LED particle portrait/);

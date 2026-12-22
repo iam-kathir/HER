@@ -64,6 +64,7 @@ export class Canvas2DRenderer {
     const glow = opts.glow ?? 1;
     const size = opts.particleSize ?? 1;
     const exposure = opts.exposure ?? 1;
+    const bloom = Math.max(0, opts.bloom ?? 1);
 
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.globalCompositeOperation = "source-over";
@@ -77,7 +78,7 @@ export class Canvas2DRenderer {
     const ox = fit.ox;
     const oy = fit.oy;
     const basePx = ledPointPx(fitH, count, size);
-    const glowGain = 1.06 + 0.08 * glow;
+    const glowGain = (1.06 + 0.08 * glow) * bloom;
     const sprite = this.sprite;
 
     ctx.globalCompositeOperation = "lighter";

@@ -95,6 +95,16 @@
                 <option value="calm">Calm Focus</option>
               </select>
             </div>
+            <div class="row select-row">
+              <label for="set-transition">Transition style</label>
+              <select id="set-transition" data-setting="transition">
+                <option value="gentle">Gentle</option>
+                <option value="cinematic">Cinematic</option>
+                <option value="energetic">Energetic</option>
+                <option value="ethereal">Ethereal</option>
+                <option value="abrupt">Abrupt</option>
+              </select>
+            </div>
             <div class="row">
               <div class="row-head">
                 <label for="set-speed">Animation speed</label>
@@ -144,6 +154,36 @@
                 <output id="out-movement" for="set-movement">1.00×</output>
               </div>
               <input id="set-movement" data-setting="movement" type="range" min="0" max="2" step="0.02" value="1" />
+            </div>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-movement-intensity">Movement intensity</label>
+                <output id="out-movement-intensity" for="set-movement-intensity">1.00×</output>
+              </div>
+              <input id="set-movement-intensity" data-setting="movementIntensity" type="range" min="0" max="2" step="0.02" value="1" />
+            </div>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-wind-influence">Wind influence</label>
+                <output id="out-wind-influence" for="set-wind-influence">1.00×</output>
+              </div>
+              <input id="set-wind-influence" data-setting="windInfluence" type="range" min="0" max="2" step="0.02" value="1" />
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Natural motion</legend>
+            <div class="row checkbox-row">
+              <label for="set-natural-motion">Enable natural motion</label>
+              <input id="set-natural-motion" data-setting="naturalMotion" type="checkbox" checked />
+            </div>
+            <div class="row checkbox-row">
+              <label for="set-hair-motion">Hair movement</label>
+              <input id="set-hair-motion" data-setting="hairMotion" type="checkbox" checked />
+            </div>
+            <div class="row checkbox-row">
+              <label for="set-breathing-motion">Breathing</label>
+              <input id="set-breathing-motion" data-setting="breathingMotion" type="checkbox" checked />
             </div>
           </fieldset>
 
