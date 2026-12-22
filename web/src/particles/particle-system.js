@@ -258,20 +258,20 @@ export function generateParticles(portrait, manifest, options = {}) {
     const ed = edge[cell];
     let led;
     if (reg === REGION.accessory) {
-      led = 0.62 + 0.3 * t + 0.1 * det;
-      led = clamp(led, 0.6, 0.98);
+      led = 0.65 + 0.25 * t + 0.08 * det;
+      led = clamp(led, 0.65, 0.95);
     } else if (reg === REGION.hair) {
-      led = 0.22 + 0.58 * Math.pow(t, 0.9) + 0.36 * det + 0.16 * ed;
+      led = 0.35 + 0.5 * Math.pow(t, 0.85) + 0.4 * det + 0.2 * ed;
     } else if (reg === REGION.skin) {
-      led = 0.17 + 0.56 * t + 0.26 * det + 0.12 * ed;
+      led = 0.28 + 0.55 * t + 0.3 * det + 0.15 * ed;
     } else if (reg === REGION.clothing) {
-      led = 0.16 + 0.56 * t + 0.3 * det + 0.14 * ed;
+      led = 0.25 + 0.5 * t + 0.35 * det + 0.18 * ed;
     } else {
-      led = 0.18 + 0.55 * Math.pow(t, 0.95) + 0.32 * det + 0.12 * ed;
+      led = 0.3 + 0.5 * Math.pow(t, 0.9) + 0.35 * det + 0.15 * ed;
     }
-    led *= (0.62 + 0.38 * maskN) * (0.94 + 0.12 * rng());
-    P.brightness[i] = clamp(led, 0.12, 0.97);
-    P.sizeVar[i] = reg === REGION.accessory ? 0.97 + rng() * 0.1 : 0.93 + rng() * 0.14;
+    led *= (0.7 + 0.3 * maskN) * (0.95 + 0.1 * rng());
+    P.brightness[i] = clamp(led, 0.18, 1.0);
+    P.sizeVar[i] = reg === REGION.accessory ? 0.97 + rng() * 0.1 : 0.95 + rng() * 0.12;
 
     // ---- Centre-outward formation schedule ----------------------------------
     const r = Math.min(1.08, Math.hypot(u - cx, v - cy) / maxRadius);

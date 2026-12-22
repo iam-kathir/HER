@@ -17,7 +17,7 @@ export function portraitFit(width, height, aspect, margin = PORTRAIT_MARGIN) {
 // high density uses slightly smaller dots rather than merging into white blobs.
 export function ledPointPx(fitHeight, count, size = 1) {
   const density = count > 0 ? Math.sqrt(11000 / count) : 1;
-  return Math.max(1.2, fitHeight * 0.0054 * size * Math.min(1.16, Math.max(0.8, density)));
+  return Math.max(1.5, fitHeight * 0.006 * size * Math.min(1.2, Math.max(0.85, density)));
 }
 
 export function clientToPortrait(clientX, clientY, cssW, cssH, aspect, margin = PORTRAIT_MARGIN) {

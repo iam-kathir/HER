@@ -8,7 +8,7 @@ import { PortraitMotion } from "./animation/motion.js";
 import { WebGLRenderer } from "./rendering/webgl-renderer.js";
 import { Canvas2DRenderer } from "./rendering/canvas2d-renderer.js";
 import { DENSITY_PROFILES, DEFAULT_SETTINGS, SETTING_LIMITS } from "./animation/timeline.js";
-import { loadSettings, saveSettings, clearStoredSettings } from "./core/settings.js";
+import { loadSettings, saveSettings, clearStoredSettings, applyPreset } from "./core/settings.js";
 import { clientToPortrait } from "./rendering/layout.js";
 import { Controls } from "./ui/controls.js";
 
@@ -91,6 +91,7 @@ export class HerApp {
     if (!this.renderer) this.renderer = new Canvas2DRenderer(this.canvas);
 
     this._buildParticles();
+    this._applyQueryParams();
     this._applyResize();
 
     window.addEventListener("resize", () => this._applyResize());
@@ -270,6 +271,45 @@ export class HerApp {
     if (this.settings.densityProfile !== prevProfile) this._buildParticles();
     this.dirty = true;
     this._emitChange();
+  }
+
+  applyPreset(key) {
+    const presets = this._getPresets();
+    const preset = presets[key];
+    if (!preset) return;
+    const prevProfile = this.settings.densityProfile;
+    this.settings = applyPreset(this.settings, preset);
+    if (this.settings.densityProfile !== prevProfile) this._buildParticles();
+    this.dirty = true;
+    this._emitChange();
+  }
+
+  _getPresets() {
+    // Dynamic import to avoid circular dependency
+    const { getPresets } = require("./core/settings.js");
+    return getPresets();
+  }
+
+  // Parse ?profile= and ?time= query params for reproducible reviews
+  _applyQueryParams() {
+    const params = new URLSearchParams(location.search);
+    const profile = params.get("profile");
+    if (profile) {
+      const presets = this._getPresets();
+      if (presets[profile]) {
+        const prevProfile = this.settings.densityProfile;
+        this.settings = applyPreset(this.settings, presets[profile]);
+        if (this.settings.densityProfile !== prevProfile) this._buildParticles();
+      }
+    }
+    const time = params.get("time");
+    if (time) {
+      const t = Number(time);
+      if (Number.isFinite(t) && t >= 0 && this.motion) {
+        this.motion.clock = t;
+        this.dirty = true;
+      }
+    }
   }
 
   async toggleFullscreen() {

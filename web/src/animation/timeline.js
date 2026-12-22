@@ -39,3 +39,42 @@ export const SETTING_LIMITS = {
   movement: [0.0, 2.0],
   speed: [0.25, 3.0],
 };
+
+export const PRESETS = {
+  gallery: {
+    label: "Gallery Quiet",
+    settings: {
+      densityProfile: "balanced",
+      particleSize: 1.0,
+      glow: 0.6,
+      hair: 0.4,
+      breathing: 0.5,
+      movement: 0.3,
+      speed: 0.8,
+    },
+  },
+  full: {
+    label: "Full Bloom",
+    settings: {
+      densityProfile: "high",
+      particleSize: 1.25,
+      glow: 1.6,
+      hair: 1.3,
+      breathing: 1.2,
+      movement: 1.1,
+      speed: 1.1,
+    },
+  },
+  calm: {
+    label: "Calm Focus",
+    settings: {
+      densityProfile: "performance",
+      particleSize: 0.85,
+      glow: 0.4,
+      hair: 0.2,
+      breathing: 0.3,
+      movement: 0.2,
+      speed: 0.7,
+    },
+  },
+};

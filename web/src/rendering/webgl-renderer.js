@@ -33,16 +33,16 @@ void main() {
   float r2 = dot(d, d);
   if (r2 > 1.0) discard;
   float r = sqrt(r2);
-  // Round LED die: crisp, softly antialiased disc with a gently hotter centre.
-  float disc = 1.0 - smoothstep(0.66, 0.90, r);
-  float die = disc * (0.84 + 0.26 * exp(-r2 * 3.2));
-  // Restrained skirt inside the sprite bounds; the glow control scales it.
-  float skirt = exp(-r2 * 3.4) * (1.0 - smoothstep(0.82, 1.0, r)) * 0.10;
+  // Round LED die: larger solid core (0.8) with softer falloff for visible discs
+  float disc = 1.0 - smoothstep(0.80, 0.95, r);
+  float die = disc * (0.9 + 0.2 * exp(-r2 * 2.5));
+  // Softer skirt for glow
+  float skirt = exp(-r2 * 2.8) * (1.0 - smoothstep(0.85, 1.0, r)) * 0.12;
   float i = max(vI, 0.0);
   float glow = max(uGlow, 0.0);
   float a;
   if (uMode > 0.5) {
-    a = (disc * 0.85 + skirt * 2.4) * i * glow;
+    a = (disc * 0.9 + skirt * 2.2) * i * glow;
   } else {
     a = die * i + skirt * i * glow;
   }

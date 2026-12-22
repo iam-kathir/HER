@@ -9,14 +9,14 @@ function makeGlowSprite() {
   const ctx = c.getContext("2d");
   const r = size / 2;
   const g = ctx.createRadialGradient(r, r, 0, r, r, r);
-  // Matches the WebGL LED die: solid round core to ~0.66, antialiased edge to
-  // ~0.9, then a faint skirt that the glow control scales.
+  // Matches the WebGL LED die: solid round core to ~0.80, antialiased edge to
+  // ~0.95, then a faint skirt that the glow control scales.
   g.addColorStop(0.0, "rgba(255,255,255,1)");
-  g.addColorStop(0.42, "rgba(252,253,255,1)");
-  g.addColorStop(0.66, "rgba(246,250,255,0.97)");
-  g.addColorStop(0.78, "rgba(240,247,255,0.52)");
-  g.addColorStop(0.88, "rgba(232,243,255,0.14)");
-  g.addColorStop(0.95, "rgba(226,240,255,0.05)");
+  g.addColorStop(0.50, "rgba(252,253,255,1)");
+  g.addColorStop(0.80, "rgba(246,250,255,0.98)");
+  g.addColorStop(0.88, "rgba(240,247,255,0.6)");
+  g.addColorStop(0.93, "rgba(232,243,255,0.2)");
+  g.addColorStop(0.97, "rgba(226,240,255,0.06)");
   g.addColorStop(1.0, "rgba(220,238,255,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);

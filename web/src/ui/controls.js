@@ -2,6 +2,7 @@
 // and optional clip export. All state lives on `app`; this module only syncs DOM.
 import { DENSITY_PROFILES } from "../animation/timeline.js";
 import { ClipRecorder, mimeToExtension, pickRecorderMime } from "../export/recorder.js";
+import { getPresets } from "../core/settings.js";
 
 export const EXPORT_SECONDS = 10;
 export const CHROME_IDLE_MS = 3200;
@@ -45,6 +46,7 @@ export class Controls {
       exportStatus: this.doc.getElementById("export-status"),
       resetBtn: this.doc.getElementById("btn-reset"),
       density: this.doc.getElementById("set-density"),
+      preset: this.doc.getElementById("set-preset"),
       recBadge: this.doc.getElementById("rec-badge"),
       recText: this.doc.getElementById("rec-text"),
       srStatus: this.doc.getElementById("sr-status"),
@@ -69,6 +71,7 @@ export class Controls {
     this.el.exportBtn?.addEventListener("click", () => this.toggleExport());
     this.el.resetBtn?.addEventListener("click", () => this.reset());
     this.el.density?.addEventListener("change", (e) => this._onInput(e.target));
+    this.el.preset?.addEventListener("change", (e) => this._onPresetChange(e.target));
 
     for (const input of this.ranges) {
       input.addEventListener("input", (e) => this._onInput(e.target));
@@ -83,6 +86,13 @@ export class Controls {
     window.addEventListener("pointermove", this._wake, { passive: true });
     window.addEventListener("pointerdown", this._wake, { passive: true });
     window.addEventListener("keydown", (e) => this._onKeyDown(e));
+  }
+
+  _onPresetChange(target) {
+    const key = target?.value;
+    if (!key) return;
+    this.app.applyPreset(key);
+    this.wake();
   }
 
   // ---- Panel ---------------------------------------------------------------
@@ -288,6 +298,8 @@ export class Controls {
       }
     }
 
+    this.syncPreset();
+
     for (const input of this.ranges) {
       const key = input.dataset.setting;
       if (!(key in s)) continue;
@@ -305,6 +317,34 @@ export class Controls {
 
     this.syncFullscreen();
     this.syncExport();
+  }
+
+  syncPreset() {
+    if (!this.el.preset) return;
+    const presets = getPresets();
+    const currentOptions = [...this.el.preset.options].map(o => o.value);
+    const presetKeys = Object.keys(presets);
+
+    // Add missing options
+    for (const key of presetKeys) {
+      if (!currentOptions.includes(key)) {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = presets[key].label;
+        this.el.preset.appendChild(opt);
+      }
+    }
+
+    // Select the preset that best matches current settings (optional)
+    // For now, just ensure the select reflects the density profile if it matches a preset
+    for (const key of presetKeys) {
+      const preset = presets[key];
+      if (preset.settings.densityProfile === this.app.settings.densityProfile) {
+        if (this.el.preset.value !== key) this.el.preset.value = key;
+        break;
+      }
+    }
+    this.el.preset.disabled = this.exporting;
   }
 
   syncFullscreen() {

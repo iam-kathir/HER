@@ -48,7 +48,7 @@ export function processPortrait(blueprint, options = {}) {
   const n = width * height;
   const { luminance, mask, hair, accessory, region } = channels;
 
-  const localContrast = options.localContrast ?? 0.32;
+  const localContrast = options.localContrast ?? 0.45;
   const blurRadius = options.blurRadius ?? 3;
   const maskThreshold = options.maskThreshold ?? 0.25;
 

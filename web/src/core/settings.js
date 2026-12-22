@@ -1,7 +1,8 @@
 // Settings persistence (localStorage only; nothing is sent anywhere).
-import { DEFAULT_SETTINGS, DENSITY_PROFILES, SETTING_LIMITS } from "../animation/timeline.js";
+import { DEFAULT_SETTINGS, DENSITY_PROFILES, SETTING_LIMITS, PRESETS } from "../animation/timeline.js";
 
 export const SETTINGS_STORAGE_KEY = "her.settings.v2";
+export const PRESET_STORAGE_KEY = "her.presets.v2";
 const PERSISTED_KEYS = ["densityProfile", "particleSize", "glow", "hair", "breathing", "movement", "speed"];
 
 function defaultStorage() {
@@ -54,4 +55,56 @@ export function clearStoredSettings(storage = defaultStorage()) {
   } catch {
     // ignore
   }
+}
+
+export function getPresets(storage = defaultStorage()) {
+  try {
+    const text = storage?.getItem(PRESET_STORAGE_KEY);
+    if (text) {
+      const parsed = JSON.parse(text);
+      if (parsed && typeof parsed === "object") return { ...PRESETS, ...parsed };
+    }
+  } catch {
+    // ignore
+  }
+  return PRESETS;
+}
+
+export function savePreset(key, settings, storage = defaultStorage()) {
+  try {
+    if (!storage) return;
+    const presets = getPresets(storage);
+    presets[key] = { label: key, settings: { ...settings } };
+    storage.setItem(PRESET_STORAGE_KEY, JSON.stringify(presets));
+  } catch {
+    // ignore
+  }
+}
+
+export function deletePreset(key, storage = defaultStorage()) {
+  try {
+    if (!storage) return;
+    const presets = getPresets(storage);
+    if (key in presets && !(key in PRESETS)) {
+      delete presets[key];
+      storage.setItem(PRESET_STORAGE_KEY, JSON.stringify(presets));
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export function applyPreset(settings, preset) {
+  if (!preset || !preset.settings) return settings;
+  const out = { ...settings };
+  if (typeof preset.settings.densityProfile === "string" && preset.settings.densityProfile in DENSITY_PROFILES) {
+    out.densityProfile = preset.settings.densityProfile;
+  }
+  for (const key of Object.keys(SETTING_LIMITS)) {
+    const value = Number(preset.settings[key]);
+    if (!Number.isFinite(value)) continue;
+    const [lo, hi] = SETTING_LIMITS[key];
+    out[key] = Math.min(hi, Math.max(lo, value));
+  }
+  return out;
 }
