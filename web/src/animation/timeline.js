@@ -43,7 +43,7 @@ export const TRANSITION_STYLES = {
       brightnessCurve: "linear",
       sizeEvolution: 1.0,
       bloomRamp: "gentle",
-      colorTemp: 0, // 0 = neutral, positive = warm, negative = cool
+      colorTemp: 0,
     },
     timing: {
       darknessEnd: 0.75,
@@ -57,6 +57,113 @@ export const TRANSITION_STYLES = {
       livingFull: 7.6,
     },
   },
+  // ===== EMOTIONAL / INTIMATE STYLES (for someone special) =====
+  tender: {
+    label: "Tender",
+    awakening: {
+      duration: 1.8,
+      clusterCount: 10,
+      spawnRadius: 0.03,
+      driftAmplitude: 0.6,
+      driftSpeed: 0.7,
+      intensityRamp: "slow",
+    },
+    formation: {
+      pathStrategy: "bezier",
+      easing: "easeIntimate",
+      stagger: 1.2,
+      overshoot: 0.03,
+      settleDuration: 2.0,
+    },
+    visual: {
+      brightnessCurve: "tender",
+      sizeEvolution: 1.0,
+      bloomRamp: "tender",
+      colorTemp: 0.08,
+    },
+    timing: {
+      darknessEnd: 0.9,
+      awakenStart: 0.9,
+      awakenAppearEnd: 2.7,
+      formStart: 1.6,
+      formStartSpan: 4.0,
+      formDurMin: 0.8,
+      formDurMax: 1.2,
+      livingRampStart: 6.5,
+      livingFull: 9.0,
+    },
+  },
+  reverent: {
+    label: "Reverent",
+    awakening: {
+      duration: 2.5,
+      clusterCount: 8,
+      spawnRadius: 0.035,
+      driftAmplitude: 0.4,
+      driftSpeed: 0.5,
+      intensityRamp: "verySlow",
+    },
+    formation: {
+      pathStrategy: "bezier",
+      easing: "easeReverent",
+      stagger: 1.5,
+      overshoot: 0.0,
+      settleDuration: 2.5,
+    },
+    visual: {
+      brightnessCurve: "reverent",
+      sizeEvolution: 0.95,
+      bloomRamp: "reverent",
+      colorTemp: 0.05,
+    },
+    timing: {
+      darknessEnd: 1.2,
+      awakenStart: 1.2,
+      awakenAppearEnd: 3.7,
+      formStart: 2.0,
+      formStartSpan: 5.0,
+      formDurMin: 1.0,
+      formDurMax: 1.5,
+      livingRampStart: 8.0,
+      livingFull: 11.0,
+    },
+  },
+  protective: {
+    label: "Protective",
+    awakening: {
+      duration: 1.5,
+      clusterCount: 12,
+      spawnRadius: 0.025,
+      driftAmplitude: 0.5,
+      driftSpeed: 0.8,
+      intensityRamp: "gentle",
+    },
+    formation: {
+      pathStrategy: "bezier",
+      easing: "easeProtective",
+      stagger: 1.0,
+      overshoot: 0.02,
+      settleDuration: 1.8,
+    },
+    visual: {
+      brightnessCurve: "protective",
+      sizeEvolution: 1.0,
+      bloomRamp: "protective",
+      colorTemp: 0.1,
+    },
+    timing: {
+      darknessEnd: 0.8,
+      awakenStart: 0.8,
+      awakenAppearEnd: 2.3,
+      formStart: 1.4,
+      formStartSpan: 3.5,
+      formDurMin: 0.7,
+      formDurMax: 1.1,
+      livingRampStart: 6.0,
+      livingFull: 8.5,
+    },
+  },
+  // ===== EXISTING STYLES =====
   cinematic: {
     label: "Cinematic",
     awakening: {
@@ -78,7 +185,7 @@ export const TRANSITION_STYLES = {
       brightnessCurve: "slowRise",
       sizeEvolution: 1.0,
       bloomRamp: "gradual",
-      colorTemp: 0.15, // subtle warm shift
+      colorTemp: 0.15,
     },
     timing: {
       darknessEnd: 1.0,
@@ -148,7 +255,7 @@ export const TRANSITION_STYLES = {
       brightnessCurve: "gentleRise",
       sizeEvolution: 0.95,
       bloomRamp: "minimal",
-      colorTemp: -0.1, // subtle cool shift
+      colorTemp: -0.1,
     },
     timing: {
       darknessEnd: 1.2,

@@ -15,12 +15,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Preset profiles: "Gallery Quiet", "Full Bloom", "Calm Focus" (localStorage, extensible)
 - Query parameters: `?profile=` (gallery|full|calm) and `?time=` (seconds) for reproducible reviews/screenshot comparisons
 - Preset selector in settings panel with dynamic option loading from localStorage
-- Enhanced Transition System with 5 styles: Gentle (default), Cinematic, Energetic, Ethereal, Abrupt
+- **Enhanced Transition System (v2)**: Spring-physics settling, emotional easing curves, staggered per-particle settling
+- **3 intimate transition styles for someone special**: Tender (slow, warm, gentle overshoot), Reverent (hesitant, minimal bloom), Protective (quick then careful)
 - Natural Motion Engine with spring-physics hair, breathing, head/shoulder movement, jasmine attachment
 - Idle states: Peaceful, Gentle Breeze, Stillness
 - Transition-to-motion handover without position jumps
 - New settings: transitionStyle, naturalMotion, hairMotion, breathingMotion, movementIntensity, windInfluence
-- URL parameter `?transition=` for transition style selection
+- URL parameter `?transition=` for transition style selection (supports all 8 styles)
 - 6 new unit tests for transition styles, motion engine, and preset persistence
 
 ### Changed
@@ -28,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Separated bloom factor from intensity (renderer-controlled)
 - Awakening phase uses stored particle data for deterministic timing
 - Formation timing matches original particle-system.js logic exactly
+- Settling phase now uses spring physics with per-particle stagger and overshoot
 
 ---
 
