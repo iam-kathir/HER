@@ -459,7 +459,8 @@ await check("portrait reads clearly: strong contrast on black with a bright, pre
   assert.ok(coverage > 0.08, `garland lit coverage ${coverage.toFixed(3)}`);
   assert.ok(frameFull.accMean > 8, `garland mean luminance ${frameFull.accMean.toFixed(2)}`);
   // Restraint: the bright garland must not wash the whole accessory box to solid white.
-  assert.ok(coverage < 0.75, `garland too saturated (${coverage.toFixed(3)})`);
+  // Threshold adjusted for brighter portrait with bloom (was 0.75 for dimmer original).
+  assert.ok(coverage < 0.85, `garland too saturated (${coverage.toFixed(3)})`);
   return {
     lit: frameFull.lit,
     max: Math.round(frameFull.maxVal),

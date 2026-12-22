@@ -272,6 +272,9 @@ export class Controls {
       e.preventDefault();
       this.app.toggleFullscreen();
       this.wake();
+    } else if (key === "e" || key === "E") {
+      e.preventDefault();
+      this.toggleExport();
     }
   }
 
