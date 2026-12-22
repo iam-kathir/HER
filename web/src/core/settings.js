@@ -67,14 +67,15 @@ export function getPresets(storage = defaultStorage()) {
   } catch {
     // ignore
   }
-  return PRESETS;
+  // Return a shallow copy to prevent mutation of the built-in PRESETS constant
+  return { ...PRESETS };
 }
 
 export function savePreset(key, settings, storage = defaultStorage()) {
   try {
     if (!storage) return;
     const presets = getPresets(storage);
-    presets[key] = { label: key, settings: { ...settings } };
+    presets[key] = { label: settings.label ?? key, settings: { ...settings.settings ?? settings } };
     storage.setItem(PRESET_STORAGE_KEY, JSON.stringify(presets));
   } catch {
     // ignore

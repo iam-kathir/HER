@@ -337,7 +337,7 @@ export class WebGLRenderer {
       gl.useProgram(this.compositeProg);
       gl.bindTexture(gl.TEXTURE_2D, A.tex);
       gl.uniform1i(this.compositeU.tex, 0);
-      gl.uniform1f(this.compositeU.strength, 0.42 * glowAmt);
+      gl.uniform1f(this.compositeU.strength, 0.28 * glowAmt);
       gl.bindVertexArray(this.quadVao);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
