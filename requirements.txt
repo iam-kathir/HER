@@ -1,0 +1,8 @@
+numpy>=2.0
+opencv-python-headless>=4.10
+scipy>=1.13
+Pillow>=11.0
+pygame>=2.6
+rembg>=2.0.60
+onnxruntime>=1.18
+pytest>=8.0

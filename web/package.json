@@ -1,0 +1,17 @@
+{
+  "name": "her-living-led-portrait",
+  "version": "2.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "HER — A Living LED Portrait: real-time browser LED particle portrait, built locally from a hidden source photograph.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "build:blueprint": "\"../.venv/Scripts/python.exe\" ../tools/build_blueprint.py --debug-dir ../output/v2/blueprint_debug"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

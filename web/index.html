@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="HER — A Living LED Portrait. A real-time, local-first LED particle portrait. Nothing leaves this device."
+    />
+    <title>HER — A Living LED Portrait</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='1.5'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app" class="app" data-state="loading">
+      <canvas
+        id="stage"
+        class="stage"
+        aria-label="HER — a living LED particle portrait. Move the pointer over the portrait for a soft light and tap for a ripple. Press Space to pause, R to replay the formation, H for settings."
+      ></canvas>
+      <div class="edge-fade" aria-hidden="true"></div>
+
+      <header class="wordmark chrome" aria-label="HER, a living LED portrait">
+        <span class="wordmark-title">HER</span>
+        <span class="wordmark-sub">a living LED portrait</span>
+      </header>
+
+      <div class="top-actions chrome">
+        <button
+          id="btn-settings"
+          class="icon-btn"
+          type="button"
+          aria-label="Open settings"
+          aria-controls="panel"
+          aria-expanded="false"
+          title="Settings (H)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="17" r="2" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="transport chrome" role="group" aria-label="Playback">
+        <button id="btn-play" class="icon-btn" type="button" aria-label="Pause" title="Play / pause (Space)">
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5l9 5.5-9 5.5z" /></svg>
+        </button>
+        <button id="btn-replay" class="icon-btn" type="button" aria-label="Replay formation" title="Replay formation (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" />
+            <path d="M5 4.5v3.6h3.6" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="hint chrome" aria-hidden="true">
+        <kbd>Space</kbd> pause <span>·</span> <kbd>R</kbd> replay <span>·</span> <kbd>H</kbd> settings
+        <span>·</span> <kbd>F</kbd> fullscreen
+      </p>
+
+      <div id="rec-badge" class="rec-badge" hidden aria-hidden="true">
+        <span class="rec-dot"></span>
+        <span id="rec-text">Recording</span>
+      </div>
+
+      <aside id="panel" class="panel" aria-label="Settings" aria-hidden="true" inert>
+        <div class="panel-head">
+          <h2 class="panel-title">Settings</h2>
+          <button id="btn-close-panel" class="icon-btn small" type="button" aria-label="Close settings" title="Close (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <fieldset class="group">
+            <legend>Sequence</legend>
+            <div class="row select-row">
+              <label for="set-density">Particle density</label>
+              <select id="set-density" data-setting="densityProfile">
+                <option value="performance">Performance · 5,500</option>
+                <option value="balanced">Balanced · 11,000</option>
+                <option value="high">High Detail · 18,000</option>
+              </select>
+            </div>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-speed">Animation speed</label>
+                <output id="out-speed" for="set-speed">1.00×</output>
+              </div>
+              <input id="set-speed" data-setting="speed" type="range" min="0.25" max="3" step="0.05" value="1" />
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Look</legend>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-size">Particle size</label>
+                <output id="out-size" for="set-size">1.00×</output>
+              </div>
+              <input id="set-size" data-setting="particleSize" type="range" min="0.5" max="2" step="0.02" value="1" />
+            </div>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-glow">Glow intensity</label>
+                <output id="out-glow" for="set-glow">1.00×</output>
+              </div>
+              <input id="set-glow" data-setting="glow" type="range" min="0" max="2" step="0.02" value="1" />
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Living motion</legend>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-hair">Hair breeze</label>
+                <output id="out-hair" for="set-hair">1.00×</output>
+              </div>
+              <input id="set-hair" data-setting="hair" type="range" min="0" max="2" step="0.02" value="1" />
+            </div>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-breathing">Breathing</label>
+                <output id="out-breathing" for="set-breathing">1.00×</output>
+              </div>
+              <input id="set-breathing" data-setting="breathing" type="range" min="0" max="2" step="0.02" value="1" />
+            </div>
+            <div class="row">
+              <div class="row-head">
+                <label for="set-movement">Head &amp; body movement</label>
+                <output id="out-movement" for="set-movement">1.00×</output>
+              </div>
+              <input id="set-movement" data-setting="movement" type="range" min="0" max="2" step="0.02" value="1" />
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Session</legend>
+            <div class="btn-row">
+              <button id="btn-fullscreen" class="text-btn" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                </svg>
+                <span id="fullscreen-label">Fullscreen</span>
+              </button>
+              <button id="btn-export" class="text-btn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" />
+                </svg>
+                <span id="export-label">Export clip</span>
+              </button>
+            </div>
+            <p id="export-status" class="status" role="status" aria-live="polite"></p>
+            <button id="btn-reset" class="text-btn subtle" type="button">Reset settings</button>
+          </fieldset>
+        </div>
+
+        <p class="panel-foot">Local only. Nothing leaves this device — the source photograph is never loaded by this page.</p>
+      </aside>
+
+      <section id="setup" class="setup" hidden role="alert">
+        <p class="setup-kicker">HER</p>
+        <h1 class="setup-title">Portrait blueprint not built yet</h1>
+        <p class="setup-text">
+          This page never loads the photograph itself — it renders only a private numeric blueprint. Build it once from
+          the project folder (the image stays on this machine):
+        </p>
+        <pre class="setup-code">cd web
+npm run build:blueprint
+npm start</pre>
+        <p id="setup-detail" class="setup-detail"></p>
+      </section>
+
+      <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+      <noscript>
+        <div class="setup">
+          <h1 class="setup-title">JavaScript is required</h1>
+          <p class="setup-text">HER is a real-time LED particle portrait rendered locally in your browser.</p>
+        </div>
+      </noscript>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

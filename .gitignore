@@ -1,0 +1,21 @@
+# Private material — the source photograph and anything derived from it stay local.
+assets/source/
+web/assets/portrait/
+output/
+
+# Dependencies and local environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Logs and editor/OS noise
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local backup of pre-resume state (derived private data)
+.work_backup/

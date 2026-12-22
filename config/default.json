@@ -1,0 +1,90 @@
+{
+    "source_image":  "assets/source/HER.jpeg",
+    "output":  {
+                   "width":  1080,
+                   "height":  1920,
+                   "fps":  30,
+                   "duration_seconds":  8.0,
+                   "video_file":  "output/her_led_portrait_final.mp4",
+                   "preview_dir":  "output/previews",
+                   "preview_times":  [
+                                         0.0,
+                                         0.9,
+                                         2.0,
+                                         4.5,
+                                         6.8,
+                                         7.8
+                                     ],
+                   "fit":  "contain"
+               },
+    "particles":  {
+                      "spacing":  7.0,
+                      "jitter":  0.2,
+                      "min_radius":  1.6,
+                      "max_radius":  3.3,
+                      "intensity_floor":  0.18,
+                      "intensity_gamma":  0.8,
+                      "seed":  20261221,
+                      "local_contrast":  2.2,
+                      "local_contrast_tiles":  16,
+                      "auto_levels":  true
+                  },
+    "segmentation":  {
+                         "method":  "auto",
+                         "rect_margin":  0.05,
+                         "min_coverage":  0.06,
+                         "max_coverage":  0.85,
+                         "erode_pixels":  1,
+                         "feather_pixels":  2
+                     },
+    "motion":  {
+                   "enabled":  true,
+                   "cycles_per_loop":  1,
+                   "yaw_px":  3.2,
+                   "roll_degrees":  0.55,
+                   "bob_px":  2.6,
+                   "hair_amplitude_px":  2.2,
+                   "hair_cycles":  2,
+                   "hair_wavelength_px":  260,
+                   "shimmer_amplitude":  0.085,
+                   "shimmer_cycles":  3
+               },
+    "effects":  {
+                    "glow_sigma":  3.5,
+                    "glow_strength":  0.5,
+                    "dot_strength":  1,
+                    "kernel_size":  13,
+                    "radius_buckets":  6,
+                    "use_cuda_if_available":  true
+                },
+    "timeline":  {
+                     "fade_in":  [
+                                     0.0,
+                                     0.6
+                                 ],
+                     "photo_hold":  [
+                                        0.6,
+                                        1.2
+                                    ],
+                     "assemble":  [
+                                      1.2,
+                                      3.0
+                                  ],
+                     "living":  [
+                                    3.0,
+                                    6.3
+                                ],
+                     "return":  [
+                                    6.3,
+                                    7.55
+                                ],
+                     "fade_out":  [
+                                      7.55,
+                                      8.0
+                                  ]
+                 },
+    "quality":  {
+                    "ffmpeg_preset":  "medium",
+                    "ffmpeg_crf":  18
+                }
+}
